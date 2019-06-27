@@ -78,7 +78,7 @@ yarn test:ci
 +
 . Build application
 +
-The building process needs to be sufficiently flexible to be adapted for different deployments. As long as the My Thai Star Angular client needs (or _will need_) to point to different servers (oasp4j, Node and .NET), it is mandatory to have the chance to separately "prepare" the artifact for all of them. 
+The building process needs to be sufficiently flexible to be adapted for different deployments. As long as the My Thai Star Angular client needs (or _will need_) to point to different servers (devon4j, Node and .NET), it is mandatory to have the chance to separately "prepare" the artifact for all of them. 
 +
 What does that mean? There are some files dedicated to those situations. They're called _environment_. They'll define some data to be used under different circumstances.
 +

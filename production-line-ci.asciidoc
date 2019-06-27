@@ -31,7 +31,7 @@ They are located under the *MTS* folder of the PL instance:
 
 image::images/jenkins/mts-pipelines.png[, link="iamges/jenkins/mts-pipelines.png"]
 
-Those Jenkins Pipelines will not have any code to execute. They're just pointing to all *Jenkinsfiles* under the `/jenkins` folder of the repository. They can be found link:https://github.com/oasp/my-thai-star/tree/develop/jenkins[here].
+Those Jenkins Pipelines will not have any code to execute. They're just pointing to all *Jenkinsfiles* under the `/jenkins` folder of the repository. They can be found link:https://github.com/devonfw/my-thai-star/tree/develop/jenkins[here].
 
 //== Needed Resources
 
@@ -41,8 +41,8 @@ Those Jenkins Pipelines will not have any code to execute. They're just pointing
 
 == CI in My Thai Star stack
 
-- link:angular-ci[Angular CI]
-- link:java-ci[Java CI]
+- link:angular-ci.asciidoc[Angular CI]
+- link:java-ci.asciidoc[Java CI]
 
 == How to configure everything out of the box
 

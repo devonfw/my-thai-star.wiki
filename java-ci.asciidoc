@@ -3,7 +3,7 @@ toc::[]
 
 = Java CI
 
-The Java server-side of My Thai Star is an *oasp4j:2.3*-based application. As long as *Maven* and a *Java 8* are going to be needed, the Pipeline should have those tools available as well.
+The Java server-side of My Thai Star is an *devon4j*-based application. As long as *Maven* and a *Java 8* are going to be needed, the Pipeline should have those tools available as well.
 
 == Pipeline
 
@@ -15,7 +15,7 @@ Check those Pipeline stages with more detail:
 
 . *Declarative: Checkout SCM*
 +
-Gets the code from https://github.com/oasp/my-thai-star . This step is not defined directly in our pipeline, but as it is loaded from the repository this step should always be done at the beginning.
+Gets the code from https://github.com/devonfw/my-thai-star . This step is not defined directly in our pipeline, but as it is loaded from the repository this step should always be done at the beginning.
 +
 . *Unit Tests*
 +

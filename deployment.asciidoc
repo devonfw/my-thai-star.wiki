@@ -38,5 +38,5 @@ This orchestration of all 3 containers will be done by using a `docker-compose.y
 
 The steps to run **My Thai Star** are:
 
-1. Clone the repository `$ git clone https://github.com/oasp/my-thai-star.git`
+1. Clone the repository `$ git clone https://github.com/devonfw/my-thai-star.git`
 2. Run the docker compose command: `$ docker-compose up`

@@ -7,13 +7,13 @@ toc::[]
 
 The Java backend for My Thai Star application is going to be based on:
 
-- *OASP4J* as the Java framework
+- *DEVON4J* as the Java framework
 - *Devonfw* as the Development environment
 - *Cobigen* as code generation tool
 
 To know more details about the above technologies please visit the following documentation:
 
-- https://github.com/oasp/oasp4j/wiki[OASP4J]
+- https://github.com/devonfw/devon4j/wiki[DEVON4J]
 
 - https://github.com/devonfw/devon/wiki[Devonfw]
 
@@ -21,11 +21,11 @@ To know more details about the above technologies please visit the following doc
 
 == Basic architecture details
 
-Following the OASP4J conventions the Java My Thai Star backend is going to be developed dividing the application in _Components_ and using a three layers architecture.
+Following the DEVON4J conventions the Java My Thai Star backend is going to be developed dividing the application in _Components_ and using a three layers architecture.
 
 === Project modules
 
-Using the OASP4J approach for the Java backend project we will have a structure of a _Maven_ project formed by three projects
+Using the DEVON4J approach for the Java backend project we will have a structure of a _Maven_ project formed by three projects
 
 image::images/java/project_modules.png[, link="images/java/project_modules.png"]
 
@@ -35,7 +35,7 @@ image::images/java/project_modules.png[, link="images/java/project_modules.png"]
 
 - _server_: Configures the packaging of the application.
 
-We can automatically generate this project structure https://github.com/devonfw/devon/wiki/getting-started-creating-new-devonfw-application#running-the-archetype[using the OASP4J _Maven_ archetype]
+We can automatically generate this project structure https://github.com/devonfw/devon/wiki/getting-started-creating-new-devonfw-application#running-the-archetype[using the DEVON4J _Maven_ archetype]
 
 === Components
 
@@ -68,11 +68,11 @@ Other components:
 
 === Layers
 
-- https://github.com/oasp/oasp4j/wiki/guide-service-layer[Service Layer]: this layer will expose the REST api to exchange information with the client applications.
+- https://github.com/devonfw/devon4j/wiki/guide-service-layer[Service Layer]: this layer will expose the REST api to exchange information with the client applications.
 
-- https://github.com/oasp/oasp4j/wiki/guide-logic-layer[Logic Layer]: the layer in charge of hosting the business logic of the application.
+- https://github.com/devonfw/devon4j/wiki/guide-logic-layer[Logic Layer]: the layer in charge of hosting the business logic of the application.
 
-- https://github.com/oasp/oasp4j/wiki/guide-dataaccess-layer[Data Access Layer]: the layer to communicate with the data base.
+- https://github.com/devonfw/devon4j/wiki/guide-dataaccess-layer[Data Access Layer]: the layer to communicate with the data base.
 
 This architecture is going to be reflected dividing each component of the application in different packages to match those three layers.
 
@@ -84,7 +84,7 @@ image::images/java/component_structure.png[, link="images/java/component_structu
 
 === Dependency injection
 
-As it is explained in the https://github.com/oasp/oasp4j/wiki/guide-dependency-injection[oasp documentation] we are going to implement the _dependency injection_ pattern basing our solution on _Spring_ and the Java standards: _java.inject_ (JSR330) combined with JSR250.
+As it is explained in the https://github.com/devonfw/devon4j/wiki/guide-dependency-injection[devonfw documentation] we are going to implement the _dependency injection_ pattern basing our solution on _Spring_ and the Java standards: _java.inject_ (JSR330) combined with JSR250.
 
 image::images/java/dependency_injection.png[, link="images/java/dependency_injection.png"]
 
@@ -153,7 +153,7 @@ public class DishmanagementImpl extends AbstractComponentFacade implements Dishm
 
 == Service layer
 
-The services layer will be solved using REST services with the https://github.com/oasp/oasp4j/wiki/guide-rest#jax-rs[JAX-RS implementation]. 
+The services layer will be solved using REST services with the https://github.com/devonfw/devon4j/wiki/guide-rest#jax-rs[JAX-RS implementation]. 
 
 To give service to the defined _User Stories_ we will need to implement the following services:
 
@@ -172,7 +172,7 @@ To give service to the defined _User Stories_ we will need to implement the foll
 - provide the _current user_ data (see the _Security_ section)
 
 
-Following the https://github.com/oasp/oasp4j/wiki/guide-rest[naming conventions] proposed for _Oasp4j_ applications we will define the following _end points_ for the listed services.
+Following the https://github.com/devonfw/devon4j/wiki/guide-rest[naming conventions] proposed for _Devon4j_ applications we will define the following _end points_ for the listed services.
 
 - (POST) `/mythaistar/services/rest/dishmanagement/v1/dish/search`.
 
@@ -191,7 +191,7 @@ Following the https://github.com/oasp/oasp4j/wiki/guide-rest[naming conventions]
 - (GET) `/mythaistar/services/rest/security/v1/currentuser/`.
 
 
-You can find all the details for the services implementation in the https://github.com/oasp/my-thai-star/blob/develop/swagger/mythaistar.yaml[Swagger definition] included in the My Thai Star project on Github.
+You can find all the details for the services implementation in the https://github.com/devonfw/my-thai-star/blob/develop/swagger/mythaistar.yaml[Swagger definition] included in the My Thai Star project on Github.
 
 === Service api
 
@@ -237,14 +237,14 @@ public class DishmanagementRestServiceImpl implements DishmanagementRestService 
 
 [NOTE]
 ====
-You can see the Oasp4j conventions for REST services https://github.com/oasp/oasp4j/wiki/guide-rest[here]. And the My Thai Star services definition https://github.com/oasp/my-thai-star/blob/develop/swagger/mythaistar.yaml[here] as part of the https://github.com/oasp/my-thai-star[My Thai Star] project.
+You can see the Devon4j conventions for REST services https://github.com/devonfw/devon4j/wiki/guide-rest[here]. And the My Thai Star services definition https://github.com/devonfw/my-thai-star/blob/develop/swagger/mythaistar.yaml[here] as part of the https://github.com/devonfw/my-thai-star[My Thai Star] project.
 ====
 
 == Logic layer
 
 In the _logic_ layer we will locate all the _business logic_ of the application. We will keep the same schema as we have done for the _service_ layer, having an _api_ package with the definition of the methods and a _impl_ package for the implementation.
 
-Also, inside the _api_ package, a _to_ package will be the place to store the https://github.com/oasp/oasp4j/wiki/guide-transferobject[_transfer objects_] needed to pass data through the layers of the component.
+Also, inside the _api_ package, a _to_ package will be the place to store the https://github.com/devonfw/devon4j/wiki/guide-transferobject[_transfer objects_] needed to pass data through the layers of the component.
 
 image::images/java/logic_layer.png[, link="images/java/logic_layer.png"]
 
@@ -287,15 +287,143 @@ Also, the _logic_ layer is the place to add validation for _Authorization_ based
 
 == Data Access layer
 
-The data-access layer is responsible for managing the connections to access and process data. The mapping between java objects to a relational database is done in _Oasp4j_ with the http://www.oracle.com/technetwork/java/javaee/tech/persistence-jsp-140049.html[Java Persistence API] (JPA) and, as implementation, the recommended one is http://hibernate.org/orm/[Hibernate]. 
+The data-access layer is responsible for managing the connections to access and process data. The mapping between java objects to a relational database is done in _Devon4j_ with the https://spring.io/projects/spring-data-jpa[spring-data-jpa]. 
 
-As in the previous layers, the _data-access_ layer will have both _api_ and _impl_ packages. However, in this case, the implementation will be slightly different. The _api_ package will store the _component_ main _entities and, inside the _api_ package, another _api.dao_ package will serve to house the _interfaces_ with the definition of the layer functionalities. In the other side, the _impl.dao_ package will store the implementation of the dao interfaces. The _dao_ interface will extend `ApplicationDao` class (located in `general.dataaccess.api.dao` package) and due to the class hierarchy of the https://github.com/oasp/oasp4j/tree/develop/modules/jpa[`oasp.module.jpa`] the main methods will be already implemented and the class of the `impl.dao` package will only need to define the less standard ones.
+As in the previous layers, the _data-access_ layer will have both _api_ and _impl_ packages. However, in this case, the implementation will be slightly different. The _api_ package will store the _component_ main _entities and, inside the _api_ package, another _api.repo_ package will store the Repositories. The _repository_ interface will extend `DefaultRepository` interface (located in `com.devonfw.module.jpa.dataaccess.api.data` package of http://repo1.maven.org/maven2/com/devonfw/java/starters/devon4j-starter-spring-data-jpa/3.0.0/[devon4j-starter-spring-data-jpa] ).
 
-For queries we will differentiate between _static queries_ (that will be located in a mapped file) and _dynamic queries_ (implemented with http://www.querydsl.com/[QueryDsl]). You can find all the details about how to manage queries with _Oasp4j_ https://github.com/oasp/oasp4j/wiki/guide-dataaccess-layer#queries[here]. 
+For queries we will differentiate between _static queries_ (that will be located in a mapped file) and _dynamic queries_ (implemented with http://www.querydsl.com/[QueryDsl]). You can find all the details about how to manage queries with _Devon4j_ https://github.com/devonfw/devon4j/wiki/guide-jpa-query[here]. 
 
-The default data base included in the project will be the http://www.h2database.com/html/main.html[H2] instance included with the _Oasp4j_ projects.
+The default data base included in the project will be the http://www.h2database.com/html/main.html[H2] instance included with the _Devon4j_ projects.
 
-To get more details about _pagination_, _data base security, _concurrency control_, _inheritance_ or how to solve the different _relationships_ between entities visit the official https://github.com/oasp/oasp4j/wiki/guide-dataaccess-layer[oasp4j dataaccess documentation].
+To get more details about _pagination_, _data base security, _concurrency control_, _inheritance_ or how to solve the different _relationships_ between entities visit the official https://github.com/devonfw/devon4j/wiki/guide-dataaccess-layer[devon4j dataaccess documentation].
+
+== SAP Hana
+
+=== Download/Install Vmware/SAP hana
+
+- Download VMware Workstation Player to run SAP Hana database https://www.vmware.com/in/products/workstation-player/workstation-player-evaluation.html  
+- Install VMware and open. Using VMware browse check if you can find hxe.ova file. This file is not visible through windows explorer. This is the SAP Hana Express Edition image to be run inside VMware. If available open it in VMware. Otherwise, download Download Manager for SAP Hana from the link below. It may ask to register which is a simple process.
+https://www.sap.com/cmp/ft/crm-xu16-dat-hddedft/typ.html
+- Run the download manager and on the screen use the defaults and click download.
+
+=== Run SAP Hana Database Server
+
+- Once the .ova file has been opened inside VMware workstation. Click on the image and go to Edit Virtual Machine Settings. Set the memory allocation to 5GB. And Network Connection to NAT . NAT shows the IP for the virtual machine which will be used to establish JDBC connection
+- Click Play Virtual Machine. When first time the virtual machine runs it display following. Copy the IP address which will be used for JDBC connection
+- Type hxeadm, which is the username and hit Enter. Next it will ask for password which is HXEHana1. Once successfully logged in it will ask to set a new password. Choose a new password and remember.
+- You need to set Master password for SAP Hana database. Set it as you like and remember.
+- For “proceed with configuration” type y and hit Enter. Hana database has started in the background.
+- Try connecting with following command, replace the password with the master password
+[source, text]
+----
+hxehost:hxeadm>hdbsql
+   \c -d SYSTEMDB -n localhost:39013 -u SYSTEM -p <>
+----
+
+=== Setting up Database for MTSJ
+
+Once you have install SAP hana with VMware , you need to setup the DB.
+
+=== Connect to DB
+
+- After you start Vmware, login with hxeadm as login and the password.
+At the prompt  - hxehost:hxeadm>hdbsql
+Please note the IP address, that need to be put in mtsj java backend
+
+- On prompt hdbsql> type below to connect to the DB
+[source, sql]
+----
+\c -d SYSTEMDB -n localhost:39013 -u SYSTEM -p <password>
+----
+
+- Type below query to see, if you have access to tenant database i.e. HXE
+[source, sql]
+----
+SELECT DATABASE_NAME,  ACTIVE_STATUS FROM SYS.M_DATABASES ORDER BY 1;
+----
+
+=== Enabling the script server
+Run the below for enabling the script server
+[source, sql]
+----
+ALTER DATABASE HXE ADD 'scriptserver'
+----
+To check if the script server is enable, execute below statement
+[source, sql]
+----
+SELECT SERVICE_NAME, PORT, ACTIVE_STATUS FROM SYS.M_SERVICES ORDER BY 1;
+----
+It should see the scriptserver in it.
+
+=== Creating a User on HXE
+
+- Connect using the below
+[source, sql]
+----
+\c -d hxe -n localhost:39013 -u system -p <password>
+----
+- To create a user
+[source, sql]
+----
+Create user hanauser1 password <password> no force_first_password_change
+----
+- Grant below permission to the user
+[source, sql]
+----
+GRANT AFLPM_CREATOR_ERASER_EXECUTE TO hanauser1
+GRANT AFL__SYS_AFL_AFLPAL_EXECUTE TO hanauser1 – here we have 2 underscore
+grant AFL__SYS_AFL_AFLPAL_EXECUTE_WITH_GRANT_OPTION to hanauser1
+grant AFLPM_CREATOR_ERASER_EXECUTE to hanauser
+GRANT DATA ADMIN TO hanauser1
+GRANT IMPORT TO hanauser1
+
+GRANT EXECUTE on _SYS_REPO.GRANT_ACTIVATED_ROLE TO hanauser1
+GRANT EXECUTE ON system.afl_wrapper_generator to hanauser1
+
+GRANT EXECUTE ON system.afl_wrapper_eraser to hanauser1
+GRANT MODELING TO hanauser1
+----
+
+- Now connect to HXE tenant using below
+[source, sql]
+----
+\c -d hxe -n localhost:39013 -u hanauser1 -p <password>
+----
+=== Setting up MTSJ Java backend
+
+- Update applicaion.properties file
+
+[source, properties]
+----
+# update the below
+spring.flyway.locations=classpath:db/migration,classpath:db/specific/hana
+# Add the below
+spring.jpa.database=default
+spring.jpa.database-platform=org.hibernate.dialect.HANAColumnStoreDialect
+spring.datasource.driver-class-name=com.sap.db.jdbc.Driver
+spring.jpa.properties.hibernate.jdbc.lob.non_contextual_creation=true
+
+#Comment the below
+#spring.profiles.active=h2mem
+
+spring.profiles.active=hana
+----
+
+- Update config/applicaion.properties file
+
+[source, properties]
+----
+# update the below
+spring.flyway.locations=classpath:db/migration,classpath:db/specific/hana
+spring.datasource.url=jdbc:sap://ip:port/?databaseName=hxe
+spring.datasource.username=username
+spring.datasource.password=password
+----
+
+=== Enabling prediction usecase in MTSJ
+
+- Please refer link https://github.com/devonfw/my-thai-star/wiki/angular-design to enable prediction in gui
+- Setting up data for Predictive use case, please refer to https://github.com/SAP/hana-my-thai-star-data-generator 
 
 == Security with Json Web Token
 
@@ -313,11 +441,11 @@ image::images/java/jwt_schema.png[, link="images/java/jwt_schema.png"]
 
 === Jwt implementation details
 
-The _Json Web Token_ pattern will be implemented based on the https://docs.spring.io/spring-security/site/docs/current/reference/htmlsingle/[_Spring Security_] framework that is provided by default in the _Oasp4j_ projects.
+The _Json Web Token_ pattern will be implemented based on the https://docs.spring.io/spring-security/site/docs/current/reference/htmlsingle/[_Spring Security_] framework that is provided by default in the _Devon4j_ projects.
 
 ==== Authentication
 
-Based on the _Spring Security_ approach, we will implement a class extending _WebSecurityConfigurerAdapter_ (_Oasp4j_ already provides the _BaseWebSecurityConfig_ class) to define the security _entry point_ and filters. Also, as _My Thai Star_ is a mainly _public_ application, we will define here the resources that won't be secured.
+Based on the _Spring Security_ approach, we will implement a class extending _WebSecurityConfigurerAdapter_ (_Devon4j_ already provides the _BaseWebSecurityConfig_ class) to define the security _entry point_ and filters. Also, as _My Thai Star_ is a mainly _public_ application, we will define here the resources that won't be secured.
 
 List of _unsecured resources_:
 
@@ -386,7 +514,7 @@ An example of a token claims before encryption would be:
 
 ==== Current User request
 
-To provide to the client with the current user data our application should expose a service to return the user details. In _Oasp4j_ applications the `/general/service/impl/rest/SecurityRestServiceImpl.java` class is ready to do that.
+To provide to the client with the current user data our application should expose a service to return the user details. In _Devon4j_ applications the `/general/service/impl/rest/SecurityRestServiceImpl.java` class is ready to do that.
 
 [source, java]
 ----
