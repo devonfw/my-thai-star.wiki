@@ -144,7 +144,7 @@ After defining all the handlers, we must execute the _fun_ command, which will g
 
 === Logic layer and Data access layer
 
-link:nodejs-design.asciidoc#logic-layer-and-data-access-layer[See in nodejs section]
+link:nodejs-design#logic-layer-and-data-access-layer[See in nodejs section]
 
 == Security with Json Web Token
 
@@ -152,7 +152,7 @@ For the _Authentication_ and _Authorization_ the app will implement the https://
 
 === Jwt basics
 
-Refer to link:java-design.asciidoc#jwt-basics[Jwt basiscs] for more information.
+Refer to link:java-design#jwt-basics[Jwt basiscs] for more information.
 
 === Jwt implementation details
 
@@ -196,7 +196,7 @@ We have two default users created in the database:
 
 ==== Token set up
 
-link:nodejs-design.asciidoc#token-set-up[See in nodejs section]
+link:nodejs-design#token-set-up[See in nodejs section]
 
 ==== Current User request
 

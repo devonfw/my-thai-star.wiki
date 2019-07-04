@@ -41,8 +41,8 @@ Those Jenkins Pipelines will not have any code to execute. They're just pointing
 
 == CI in My Thai Star stack
 
-- link:angular-ci.asciidoc[Angular CI]
-- link:java-ci.asciidoc[Java CI]
+- link:angular-ci[Angular CI]
+- link:java-ci[Java CI]
 
 == How to configure everything out of the box
 

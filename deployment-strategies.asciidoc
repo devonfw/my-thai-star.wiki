@@ -86,4 +86,4 @@ services:
       - "9091:8080"
 ----
 
-This Orchestrated Deployment will offer some interesting possibilities for link:future-deployment.asciidoc[the future of the application].
+This Orchestrated Deployment will offer some interesting possibilities for link:future-deployment[the future of the application].
