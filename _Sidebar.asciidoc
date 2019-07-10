@@ -37,3 +37,4 @@
 **** link:deployment-pipelines[Deployment pipelines]
 **** link:deployment-strategies[Deployment Strategies]
 **** link:future-deployment[Future Deployment]
+**** link:traefik-reverse-proxy[Traefik as reverse proxy]
