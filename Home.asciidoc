@@ -22,6 +22,9 @@ toc::[]
 - link:angular-design[Angular design]
 - link:xamarin-design[Xamarin design]
 
+=== SAP HANA Integration
+- link:sap-hana-guide[SAP HANA]
+
 == Security
 - link:twofactor[Two-Factor Authentication]
 
