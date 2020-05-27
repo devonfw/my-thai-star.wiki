@@ -23,7 +23,7 @@ As soon as the namespace was created you can change your kubectl context:
 
 [source]
 ----
-kubectl config set-context --current -namespace=YOUR-NAMESPACE
+kubectl config set-context --current --namespace=YOUR-NAMESPACE
 ----
 
 On your own namespace you should have permissions to create/delete deployments/services etc. and perform other actions.
