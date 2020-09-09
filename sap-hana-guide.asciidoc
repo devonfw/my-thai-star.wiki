@@ -143,11 +143,11 @@ enablePrediction: true,
 
 [source, properties]
 ----
-	➢ npm uninstall -g angular-cli @angular/cli
-	➢ npm install -g @angular/cli
-	➢ npm install
-	➢ npm audit fix
-	➢ npm run start
+npm uninstall -g angular-cli @angular/cli
+npm install -g @angular/cli
+npm install
+npm audit fix
+npm run start
 ----
 
 === Setting up data for Predictive use case
@@ -193,11 +193,11 @@ ${devonfw-distribution}\software\python3\scripts\pip install -r requirements.txt
 
 6. Last but not least, you need to run the following commands in the correct order:
 
-	➢ Go to dir \sappoc\hana-my-thai-star-data-generator\src
-	➢ Python address_generator.py
-	➢ Python main.py
+➢ Go to dir \sappoc\hana-my-thai-star-data-generator\src
+➢ Python address_generator.py
+➢ Python main.py
 	
-	After a while you will get the screen below.
+After a while you will get the screen below.
 	
 image::images/saphana/sap_hana_data_generator_output.JPG[, link="images/saphana/sap_hana_data_generator_output.JPG"]
 		
@@ -205,14 +205,11 @@ image::images/saphana/sap_hana_data_generator_output.JPG[, link="images/saphana/
 
 Login to the mythaistar GUI using:
 
-	Username: manager
-	Password: manager
+Username: manager
+Password: manager
 
 image::images/saphana/mts_login.JPG[, link="images/saphana/mts_login.JPG"]	
 
-	
 You will get the following output:
 
-image::images/saphana/Prediction_usecase.JPG[, link="images/saphana/Prediction_usecase.JPG"]
-
-	
+image::images/saphana/Prediction_usecase.JPG[, link="images/saphana/Prediction_usecase.JPG"]	
