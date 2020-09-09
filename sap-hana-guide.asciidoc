@@ -154,25 +154,25 @@ enablePrediction: true,
 
 1. Update the config.ini with the corresponding details:
 
-	➢ Use the below query to find the SQL port of the indexserver:
+➢ Use the below query to find the SQL port of the indexserver:
 	
-		[source, properties]
-		----
-		SELECT SERVICE_NAME, PORT, SQL_PORT FROM SYS.M_SERVICES
-		----
+[source, properties]
+----
+	SELECT SERVICE_NAME, PORT, SQL_PORT FROM SYS.M_SERVICES
+----
 
-		+
-		image::images/saphana/db_screenshot_1.JPG[, link="db_screenshot_1.JPG"]
+image::images/saphana/db_screenshot_1.JPG[, link="images/saphana/db_screenshot_1.JPG"]
+
 		
-	➢ Update now the config.ini:
+➢ Update now the config.ini:
 	
-	[source, properties]
-	----
-		host = 192.168.188.128 (update this with your IP as done above)
-		port = 39015 – check this port it might be different
-		user = hanauser1
-		password = <password>
-	----
+[source, properties]
+----
+	host = 192.168.188.128 (update this with your IP as done above)
+	port = 39015 – check this port it might be different
+	user = hanauser1
+	password = <password>
+----
 	
 2. Next, open eclipse and run the SpringBootApp.java as Java Application.
 
@@ -199,21 +199,20 @@ ${devonfw-distribution}\software\python3\scripts\pip install -r requirements.txt
 	
 	After a while you will get the screen below.
 	
-	+
-	image::images/saphana/sap_hana_data_generator_output.JPG[, link="sap_hana_data_generator_output.JPG"]
-	
+image::images/saphana/sap_hana_data_generator_output.JPG[, link="images/saphana/sap_hana_data_generator_output.JPG"]
+		
 === Testing
 
 Login to the mythaistar GUI using:
 
 	Username: manager
 	Password: manager
-	
-	+
-	image::images/saphana/mts_login.JPG[, link="mts_login.JPG"]
+
+image::images/saphana/mts_login.JPG[, link="images/saphana/mts_login.JPG"]	
+
 	
 You will get the following output:
 
-	+
-	image::images/saphana/Prediction_usecase.JPG[, link="Prediction_usecase.JPG"]
+image::images/saphana/Prediction_usecase.JPG[, link="images/saphana/Prediction_usecase.JPG"]
+
 	
