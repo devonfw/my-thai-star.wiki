@@ -3,8 +3,6 @@ toc::[]
 
 = SAP HAHA
 
-User can configure SAP HANA use case on local by creating VM on local machine and setting up SAP HANA database on it. In case, user do not have sufficient memory on local, user can setup VM remotely and configure SAP HANA database on it. Detailed requirement and procedure for setting up remote VM is provided at https://developers.sap.com/group.hxe-install-binary.html . In case, user choose to create VM remotely you can skop next 2 steps and start with <<Setting up Database for MTSJ>> .
-
 == Download/Install Vmware/SAP hana
 
 - Download VMware Workstation Player to run SAP Hana database https://www.vmware.com/in/products/workstation-player/workstation-player-evaluation.html  
@@ -130,86 +128,12 @@ spring.datasource.password=password
 
 === Setting up MTSJ angular
 
-1. Update the following property in config file in my-thai-star\angular\src\app\core\config
+update the following property in config file in my-thai-star\angular\src\app\core\config
 
 [source, properties]
 ----
 enablePrediction: true,
 ----
 
-2. Open console.bat
+- Setting up data for Predictive use case, please refer to https://github.com/SAP/hana-my-thai-star-data-generator 
 
-3. Go to folder > sappoc\my-thai-star\angular and type the below commands in following order
-
-[source, properties]
-----
-npm uninstall -g angular-cli @angular/cli
-npm install -g @angular/cli
-npm install
-npm audit fix
-npm run start
-----
-
-=== Setting up data for Predictive use case
-
-1. Update the config.ini with the corresponding details:
-
-➢ Use the below query to find the SQL port of the indexserver:
-	
-[source, properties]
-----
-	SELECT SERVICE_NAME, PORT, SQL_PORT FROM SYS.M_SERVICES
-----
-
-image::images/saphana/db_screenshot_1.JPG[, link="images/saphana/db_screenshot_1.JPG"]
-
-		
-➢ Update now the config.ini:
-	
-[source, properties]
-----
-	host = 192.168.188.128 (update this with your IP as done above)
-	port = 39015 – check this port it might be different
-	user = hanauser1
-	password = <password>
-----
-	
-2. Next, open eclipse and run the SpringBootApp.java as Java Application.
-
-3. We will use hana-my-thai-star-data-generator at https://github.com/SAP/hana-my-thai-star-data-generator .
-
-4. Open the console.bat.
-
-5. Go to the folder \hana-my-thai-star-data-generator and type the following command:
-
-[source, properties]
-----
-pip install -r requirements.txt
-----
-
-If pip is not part of your path run:
-
-${devonfw-distribution}\software\python3\scripts\pip install -r requirements.txt
-
-6. Last but not least, you need to run the following commands in the correct order:
-
-➢ Go to dir \sappoc\hana-my-thai-star-data-generator\src
-➢ Python address_generator.py
-➢ Python main.py
-	
-After a while you will get the screen below.
-	
-image::images/saphana/sap_hana_data_generator_output.JPG[, link="images/saphana/sap_hana_data_generator_output.JPG"]
-		
-=== Testing
-
-Login to the mythaistar GUI using:
-
-Username: manager
-Password: manager
-
-image::images/saphana/mts_login.JPG[, link="images/saphana/mts_login.JPG"]	
-
-You will get the following output:
-
-image::images/saphana/Prediction_usecase.JPG[, link="images/saphana/Prediction_usecase.JPG"]	
