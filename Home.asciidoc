@@ -1,7 +1,7 @@
 :toc: macro
 toc::[]
 
-= MyThaiStar Wiki
+= `MyThaiStar` Wiki
 
 == User Stories
 - link:user-stories[User Stories]
@@ -49,4 +49,4 @@ toc::[]
 ==  CI/CD
 - link:production-line-ci[Production Line CI]
 - link:deployment[Deployment]
-- link:nkaas[Deployment on nKaaS]
+- link:nkaas[Deployment on nkaas]
