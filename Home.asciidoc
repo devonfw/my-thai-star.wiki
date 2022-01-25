@@ -15,7 +15,7 @@ toc::[]
 === Server Side
 - link:java-design[Java design]
 - link:net-design[.NET design]
-- link:nodejs-design[Node.js design (deprecated)]
+- link:nodejs-design[NodeJS design (deprecated)]
 - link:graphql-design[GraphQL design]
 
 === Client Side
@@ -33,7 +33,7 @@ toc::[]
 === Server Side
 - link:java-testing[Java testing]
 - link:net-testing[.NET testing]
-- link:nodejs-testing[Node.js testing]
+- link:nodejs-testing[NodeJS testing]
 - link:graphql-testing[GraphQL testing]
 
 === Client Side
@@ -49,4 +49,4 @@ toc::[]
 ==  CI/CD
 - link:production-line-ci[Production Line CI]
 - link:deployment[Deployment]
-- link:nkaas[Deployment on nkaas]
+- link:nkaas[Deployment on nKaaS]

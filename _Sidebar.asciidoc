@@ -8,7 +8,7 @@
 *** Server Side
 **** link:java-design[Java design]
 **** link:net-design[.NET design]
-**** link:nodejs-design[Node.js design]
+**** link:nodejs-design[NodeJS design]
 **** link:serverless-design[Serverless design]
 **** link:graphql-design[GraphQL design]
 *** Client Side
@@ -20,7 +20,7 @@
 *** Server Side
 **** link:java-testing[Java testing]
 **** link:net-testing[.NET testing]
-**** link:nodejs-testing[Node.js testing]
+**** link:nodejs-testing[NodeJS testing]
 **** link:graphql-testing[GraphQL testing]
 *** Client Side
 **** link:angular-testing[Angular testing]
@@ -38,4 +38,4 @@
 **** link:deployment-strategies[Deployment Strategies]
 **** link:future-deployment[Future Deployment]
 **** link:traefik-reverse-proxy[Traefik as reverse proxy]
-*** link:nkaas[Deployment on nkaas]
+*** link:nkaas[Deployment on nKaaS]
